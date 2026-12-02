@@ -1,0 +1,32 @@
+{
+  "Version": "1.0.0",
+  "Author": "João Victor Meira",
+  "Name": "Curl",
+  "Description": "Executa um comando curl (ou abre uma URL) ao apertar o botão. Serve para webhooks, Voice Monkey, Home Assistant, IFTTT e qualquer API HTTP.",
+  "Icon": "assets/icons/plugin.svg",
+  "Category": "Curl",
+  "CategoryIcon": "assets/icons/category.svg",
+  "CodePath": "plugin/app.js",
+  "Type": "JavaScript",
+  "SupportedInMultiActions": true,
+  "PrivateAPI": true,
+  "UUID": "br.com.meyrx.curl",
+  "Actions": [
+    {
+      "Name": "Executar curl",
+      "Icon": "assets/icons/request.svg",
+      "PropertyInspectorPath": "property-inspector/request/inspector.html",
+      "state": 0,
+      "States": [{ "Image": "assets/icons/request.svg" }],
+      "Tooltip": "Executa o comando curl configurado e mostra o resultado no botão",
+      "UUID": "br.com.meyrx.curl.request",
+      "SupportedInMultiActions": true
+    }
+  ],
+  "OS": [
+    { "Platform": "windows", "MinimumVersion": "10" }
+  ],
+  "Software": {
+    "MinVersion": "2.1.4"
+  }
+}

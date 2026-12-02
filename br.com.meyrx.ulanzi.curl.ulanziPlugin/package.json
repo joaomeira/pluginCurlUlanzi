@@ -1,0 +1,14 @@
+{
+  "name": "ulanzi-curl-plugin",
+  "version": "1.0.0",
+  "description": "Curl para Ulanzi Studio: executa um comando curl ao apertar o botão",
+  "type": "module",
+  "main": "plugin/app.js",
+  "scripts": {
+    "start": "node plugin/app.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ws": "8.18.0"
+  }
+}
