@@ -49,7 +49,7 @@ jobs:
 
       - name: Montar o zip
         if: steps.check.outputs.exists == 'false'
-        run: zip -r "${{ steps.meta.outputs.dir }}.zip" "${{ steps.meta.outputs.dir }}" -x "*.DS_Store" "*/medal-plugin.log" "*/package-lock.json"
+        run: zip -r "${{ steps.meta.outputs.dir }}.zip" "${{ steps.meta.outputs.dir }}" -x "*.DS_Store" "*/curl-plugin.log" "*/package-lock.json"
 
       - name: Criar release
         if: steps.check.outputs.exists == 'false'

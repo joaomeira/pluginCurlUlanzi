@@ -36,7 +36,9 @@ O comando é executado direto pelo `curl.exe` do Windows, **sem passar pelo cmd 
 
 ## Instalação
 
-1. Baixe o `br.com.meyrx.ulanzi.curl.ulanziPlugin.zip` da última release.
+Pela [Ulanzi Community Store](https://ulanzicommunitystore.narlei.com), ou manualmente:
+
+1. Baixe o `br.com.meyrx.ulanzi.curl.ulanziPlugin.zip` da [última release](https://github.com/joaomeira/pluginCurlUlanzi/releases/latest).
 2. Extraia a pasta `br.com.meyrx.ulanzi.curl.ulanziPlugin` (com esse nome exato) para:
    ```
    %APPDATA%\Ulanzi\UlanziDeck\Plugins   ```
@@ -66,9 +68,11 @@ powershell -ExecutionPolicy Bypass -File dev\deploy.ps1
 ```
 Depois reinicie o Ulanzi Studio.
 
+`node dev/store-images.mjs` gera as imagens da loja em `resources/`.
+
 ### Publicar uma versão nova
 
-Suba o `Version` no `manifest.json` e faça push na `main`. O GitHub Actions cria a release `vX.Y.Z` com o zip.
+Suba o `Version` no `manifest.json` e faça push na `main`. O GitHub Actions cria a release `vX.Y.Z` com o zip, e a loja pega a atualização sozinha.
 
 ## Créditos
 

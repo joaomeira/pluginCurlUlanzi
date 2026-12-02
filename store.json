@@ -1,0 +1,11 @@
+{
+  "cover": "resources/cover.png",
+  "screenshots": [
+    "resources/screenshot-multi.png",
+    "resources/screenshot-respostas.png",
+    "resources/screenshot-icones.png"
+  ],
+  "longDescription": "Execute comandos **curl** direto do Ulanzi Deck e veja a resposta no próprio botão.\n\n- **Executar curl**: um comando por botão. Cole o curl completo (pode ter várias linhas e aspas, inclusive o \"Copy as cURL\" do navegador) ou só a URL.\n- **Curl múltiplo**: até três comandos no mesmo botão — **1 clique**, **2 cliques** e **segurar**. Ótimo para liga/desliga num botão só.\n- **Respostas no botão**: enviando… · ✓ OK ou código HTTP · ✗ motivo do erro (HTTP 401, SEM CONEXÃO, TIMEOUT, SEM DNS…). No botão múltiplo aparece também qual gesto foi reconhecido.\n- **Ícones**: 16 ícones prontos (lâmpada, tomada, TV, casa, música, sino, cadeado…) em 9 cores, ou uma imagem do seu computador.\n- **Testar**: cada comando tem um botão para testar na tela de configuração, mostrando o código HTTP e a resposta.\n\nFunciona com Voice Monkey (Alexa), Home Assistant, IFTTT, Node-RED, n8n, Discord e qualquer API HTTP.\n\nO comando roda direto no curl.exe do Windows, sem passar pelo cmd ou PowerShell. Ele fica salvo só no seu computador, e o log do plugin nunca grava o comando (que pode ter tokens).",
+  "deviceTypes": ["deck"],
+  "tags": ["curl", "http", "webhook", "api", "voice monkey", "alexa", "home assistant", "automation"]
+}
