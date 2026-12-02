@@ -2,7 +2,7 @@
   "Version": "1.0.0",
   "Author": "João Victor Meira",
   "Name": "Curl",
-  "Description": "Executa um comando curl (ou abre uma URL) ao apertar o botão. Serve para webhooks, Voice Monkey, Home Assistant, IFTTT e qualquer API HTTP.",
+  "Description": "Executa comandos curl pelo botão, com a resposta na tela: um comando por botão ou três (1 clique, 2 cliques e segurar). Serve para webhooks, Voice Monkey, Home Assistant, IFTTT e qualquer API HTTP.",
   "Icon": "assets/icons/plugin.svg",
   "Category": "Curl",
   "CategoryIcon": "assets/icons/category.svg",
@@ -17,14 +17,41 @@
       "Icon": "assets/icons/request.svg",
       "PropertyInspectorPath": "property-inspector/request/inspector.html",
       "state": 0,
-      "States": [{ "Image": "assets/icons/request.svg" }],
+      "States": [
+        {
+          "Image": "assets/icons/request.svg"
+        }
+      ],
       "Tooltip": "Executa o comando curl configurado e mostra o resultado no botão",
       "UUID": "br.com.meyrx.curl.request",
-      "SupportedInMultiActions": true
+      "SupportedInMultiActions": true,
+      "Controllers": [
+        "Keypad"
+      ]
+    },
+    {
+      "Name": "Curl múltiplo",
+      "Icon": "assets/icons/multi.svg",
+      "PropertyInspectorPath": "property-inspector/multi/inspector.html",
+      "state": 0,
+      "States": [
+        {
+          "Image": "assets/icons/multi.svg"
+        }
+      ],
+      "Tooltip": "Comandos curl diferentes para 1 clique, 2 cliques e segurar, com a resposta no botão",
+      "UUID": "br.com.meyrx.curl.multi",
+      "SupportedInMultiActions": false,
+      "Controllers": [
+        "Keypad"
+      ]
     }
   ],
   "OS": [
-    { "Platform": "windows", "MinimumVersion": "10" }
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
   ],
   "Software": {
     "MinVersion": "2.1.4"

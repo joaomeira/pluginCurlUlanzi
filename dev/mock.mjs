@@ -105,6 +105,61 @@ check('sem comando', label('4_0').includes('CONFIGURE'), label('4_0'));
 send('run', '0_1'); await wait(3500); snap('07-timeout', '0_1');
 check('timeout', label('0_1').includes('TIMEOUT'), label('0_1'));
 
+// ---- botão múltiplo: 1 clique, 2 cliques e segurar (keydown/keyup medidos pelo plugin)
+const M = 'br.com.meyrx.curl.multi';
+const mk = (key, param) => send('add', key, { uuid: M, param });
+const down = (key) => send('keydown', key, { uuid: M });
+const up = (key) => send('keyup', key, { uuid: M });
+const run = (key) => send('run', key, { uuid: M });
+const count = (p) => hits.filter((h) => h.url.startsWith(p)).length;
+// toque como o Ulanzi manda: keydown, run, keyup
+const tap = async (key, holdFor = 80) => { down(key); run(key); await wait(holdFor); up(key); };
+
+mk('1_2', { title: 'Luz', cmdClick: `${U}/um`, cmdDouble: `${U}/dois`, cmdHold: `${U}/segurar`, holdMs: '500', doubleMs: '300' });
+mk('2_2', { title: 'Rápido', cmdClick: `${U}/rapido` });
+mk('3_2', { title: 'Sem teclas', cmdClick: `${U}/fallback` });
+mk('4_2', { title: 'Vazio', cmdClick: `${U}/so-um` });
+await wait(400);
+
+await tap('1_2'); await wait(150);
+check('multi: 1 clique espera o duplo', count('/um') === 0);
+await wait(500); snap('08-multi-1-clique', '1_2');
+check('multi: 1 clique', count('/um') === 1 && count('/dois') === 0 && count('/segurar') === 0, label('1_2'));
+check('multi: resposta mostra o gesto', label('1_2').includes('1 clique'), label('1_2'));
+await wait(1600);
+
+await tap('1_2'); await wait(100); await tap('1_2'); await wait(400); snap('09-multi-2-cliques', '1_2');
+check('multi: 2 cliques', count('/dois') === 1 && count('/um') === 1, `um=${count('/um')} dois=${count('/dois')}`);
+check('multi: resposta 2 cliques', label('1_2').includes('2 cliques'), label('1_2'));
+await wait(1600);
+
+down('1_2'); run('1_2'); await wait(650);
+check('multi: segurar dispara sem soltar', count('/segurar') === 1, label('1_2'));
+snap('10-multi-segurar', '1_2');
+await wait(400); up('1_2'); await wait(500);
+check('multi: segurar não vira clique', count('/um') === 1 && count('/segurar') === 1, `um=${count('/um')} segurar=${count('/segurar')}`);
+check('multi: resposta segurar', label('1_2').includes('segurar'), label('1_2'));
+await wait(1600);
+
+await tap('2_2'); await wait(120);
+check('multi sem duplo: dispara na hora', count('/rapido') === 1);
+await wait(1600);
+down('2_2'); await wait(800); up('2_2'); await wait(300);
+check('multi sem "segurar": segurar vira clique', count('/rapido') === 2);
+await wait(1600);
+
+run('3_2'); await wait(800);
+check('multi: sem keydown/keyup usa o run', count('/fallback') === 1);
+
+await tap('4_2'); await wait(100); await tap('4_2'); await wait(400);
+check('multi só com 1 clique: 2 toques = 2 cliques (o 2º ignorado se ainda roda)', count('/so-um') >= 1, `so-um=${count('/so-um')}`);
+
+// botão simples recebe keydown/keyup também: não pode disparar duas vezes
+const before = count('/devagar');
+send('keydown', '0_0'); send('run', '0_0'); await wait(80); send('keyup', '0_0'); await wait(1300);
+check('botão simples ignora keydown/keyup', count('/devagar') === before + 1, `${count('/devagar') - before}x`);
+await wait(1600);
+
 // botão "Testar" da tela de configuração
 send('sendToPlugin', '0_0', { payload: { type: 'test', command: `curl -s ${U}/teste` } });
 await wait(1500);

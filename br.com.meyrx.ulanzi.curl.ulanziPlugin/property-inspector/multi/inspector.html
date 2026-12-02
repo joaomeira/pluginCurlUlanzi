@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
+  <title>Curl múltiplo</title>
+  <link rel="stylesheet" href="../../libs/css/uspi.css">
+  <link rel="stylesheet" href="../common.css">
+</head>
+<body>
+  <div class="uspi-wrapper hidden">
+    <form id="property-inspector">
+      <div class="uspi-item">
+        <div class="uspi-item-label">Título</div>
+        <input class="uspi-item-value" type="text" id="title" maxlength="18" placeholder="Ex.: Luz da sala">
+      </div>
+
+      <div class="uspi-item top">
+        <div class="uspi-item-label">1 clique</div>
+        <div class="uspi-item-value stack">
+          <textarea class="uspi-item-value" id="cmdClick" spellcheck="false"
+            placeholder='Ex.: liga — curl "https://api-v2.voicemonkey.io/trigger?token=...&device=luz-on"'></textarea>
+          <div class="test" data-command="cmdClick"></div>
+        </div>
+      </div>
+      <div class="uspi-item top">
+        <div class="uspi-item-label">2 cliques</div>
+        <div class="uspi-item-value stack">
+          <textarea class="uspi-item-value" id="cmdDouble" spellcheck="false"
+            placeholder="Opcional. Ex.: desliga"></textarea>
+          <div class="test" data-command="cmdDouble"></div>
+        </div>
+      </div>
+      <div class="uspi-item top">
+        <div class="uspi-item-label">Segurar</div>
+        <div class="uspi-item-value stack">
+          <textarea class="uspi-item-value" id="cmdHold" spellcheck="false"
+            placeholder="Opcional. Dispara assim que passa o tempo de segurar, sem precisar soltar."></textarea>
+          <div class="test" data-command="cmdHold"></div>
+        </div>
+      </div>
+
+      <div class="uspi-item">
+        <div class="uspi-item-label">Ícone</div>
+        <select class="uspi-item-value select" id="icon"></select>
+      </div>
+      <div class="uspi-item" id="color-row">
+        <div class="uspi-item-label">Cor</div>
+        <select class="uspi-item-value select" id="color"></select>
+      </div>
+      <div class="uspi-item hidden-row" id="image-row">
+        <div class="uspi-item-label">Imagem</div>
+        <div class="uspi-item-value">
+          <div class="row">
+            <img id="preview" alt="">
+            <button type="button" class="btn secondary" id="pick">Escolher imagem…</button>
+            <span class="status fail" id="image-status"></span>
+            <input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif" style="display:none">
+          </div>
+        </div>
+      </div>
+
+      <div class="uspi-item">
+        <div class="uspi-item-label">Segurar por</div>
+        <select class="uspi-item-value select" id="holdMs">
+          <option value="300">0,3 s</option>
+          <option value="500">0,5 s</option>
+          <option value="800">0,8 s</option>
+          <option value="1000">1 s</option>
+          <option value="1500">1,5 s</option>
+        </select>
+      </div>
+      <div class="uspi-item">
+        <div class="uspi-item-label">Duplo clique</div>
+        <select class="uspi-item-value select" id="doubleMs">
+          <option value="200">rápido (0,2 s)</option>
+          <option value="300">normal (0,3 s)</option>
+          <option value="450">devagar (0,45 s)</option>
+          <option value="600">bem devagar (0,6 s)</option>
+        </select>
+      </div>
+      <div class="uspi-item">
+        <div class="uspi-item-label">Tempo limite</div>
+        <select class="uspi-item-value select" id="timeout">
+          <option value="">20 segundos</option>
+          <option value="5">5 segundos</option>
+          <option value="10">10 segundos</option>
+          <option value="30">30 segundos</option>
+          <option value="60">60 segundos</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="uspi-item hint">
+      Deixe vazio o gesto que não quiser usar. Sem comando de 2 cliques, o clique simples dispara na hora (sem esperar
+      um segundo clique). O botão mostra qual gesto foi reconhecido junto com a resposta.
+    </div>
+  </div>
+
+  <script src="../../libs/js/constants.js"></script>
+  <script src="../../libs/js/eventEmitter.js"></script>
+  <script src="../../libs/js/timers.js"></script>
+  <script src="../../libs/js/utils.js"></script>
+  <script src="../../libs/js/ulanziApi.js"></script>
+  <script src="../common.js"></script>
+  <script>
+    initCurlInspector({
+      fields: [
+        { key: 'title', id: 'title' },
+        { key: 'cmdClick', id: 'cmdClick' },
+        { key: 'cmdDouble', id: 'cmdDouble' },
+        { key: 'cmdHold', id: 'cmdHold' },
+        { key: 'icon', id: 'icon', def: 'terminal' },
+        { key: 'color', id: 'color', def: 'ciano' },
+        { key: 'holdMs', id: 'holdMs', def: '500' },
+        { key: 'doubleMs', id: 'doubleMs', def: '300' },
+        { key: 'timeout', id: 'timeout' },
+      ],
+    });
+  </script>
+</body>
+</html>

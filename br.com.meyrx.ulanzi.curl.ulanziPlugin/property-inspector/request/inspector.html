@@ -5,69 +5,30 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
   <title>Executar curl</title>
   <link rel="stylesheet" href="../../libs/css/uspi.css">
-  <style>
-    textarea.uspi-item-value { min-height: 120px; font-family: Consolas, monospace; font-size: 11px; resize: vertical; }
-    .hint { opacity: .7; font-size: 11px; line-height: 1.4; }
-    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn { padding: 4px 14px; border-radius: 4px; border: 0; cursor: pointer; background: #4cc9f0; color: #111; font-weight: 700; }
-    .btn.secondary { background: #3a3a46; color: #eee; font-weight: 400; }
-    .btn:disabled { opacity: .5; cursor: default; }
-    #status { font-size: 12px; font-weight: 700; }
-    #status.ok { color: #3ddc84; }
-    #status.fail { color: #ff6b6b; }
-    #output { display: none; margin-top: 6px; max-height: 140px; overflow: auto; white-space: pre-wrap; word-break: break-all;
-              font-family: Consolas, monospace; font-size: 10px; background: rgba(0,0,0,.35); padding: 6px; border-radius: 4px; }
-    #preview { width: 72px; height: 72px; border-radius: 8px; background: #1a1a22; display: none; }
-    .hidden-row { display: none !important; }
-  </style>
+  <link rel="stylesheet" href="../common.css">
 </head>
 <body>
   <div class="uspi-wrapper hidden">
     <form id="property-inspector">
       <div class="uspi-item">
         <div class="uspi-item-label">Título</div>
-        <input class="uspi-item-value" type="text" name="title" id="title" maxlength="18" placeholder="Ex.: Luz da sala">
+        <input class="uspi-item-value" type="text" id="title" maxlength="18" placeholder="Ex.: Luz da sala">
       </div>
-      <div class="uspi-item">
+      <div class="uspi-item top">
         <div class="uspi-item-label">Comando</div>
-        <textarea class="uspi-item-value" name="command" id="command" spellcheck="false"
-          placeholder='curl "https://api-v2.voicemonkey.io/trigger?token=...&device=..."'></textarea>
+        <div class="uspi-item-value stack">
+          <textarea class="uspi-item-value" id="command" spellcheck="false" style="min-height:120px"
+            placeholder='curl "https://api-v2.voicemonkey.io/trigger?token=...&device=..."'></textarea>
+          <div class="test" data-command="command"></div>
+        </div>
       </div>
       <div class="uspi-item">
         <div class="uspi-item-label">Ícone</div>
-        <select class="uspi-item-value select" name="icon" id="icon">
-          <option value="terminal">Terminal (padrão)</option>
-          <option value="lampada">Lâmpada</option>
-          <option value="tomada">Tomada</option>
-          <option value="raio">Raio</option>
-          <option value="power">Liga/desliga</option>
-          <option value="casa">Casa</option>
-          <option value="tv">TV</option>
-          <option value="musica">Música</option>
-          <option value="fala">Balão de fala</option>
-          <option value="sino">Sino / alarme</option>
-          <option value="cadeado">Cadeado</option>
-          <option value="termometro">Termômetro</option>
-          <option value="camera">Câmera</option>
-          <option value="play">Play</option>
-          <option value="globo">Globo / web</option>
-          <option value="estrela">Estrela</option>
-          <option value="image">Imagem do computador…</option>
-        </select>
+        <select class="uspi-item-value select" id="icon"></select>
       </div>
       <div class="uspi-item" id="color-row">
         <div class="uspi-item-label">Cor</div>
-        <select class="uspi-item-value select" name="color" id="color">
-          <option value="ciano">Ciano</option>
-          <option value="amarelo">Amarelo</option>
-          <option value="verde">Verde</option>
-          <option value="vermelho">Vermelho</option>
-          <option value="azul">Azul</option>
-          <option value="roxo">Roxo</option>
-          <option value="laranja">Laranja</option>
-          <option value="rosa">Rosa</option>
-          <option value="branco">Branco</option>
-        </select>
+        <select class="uspi-item-value select" id="color"></select>
       </div>
       <div class="uspi-item hidden-row" id="image-row">
         <div class="uspi-item-label">Imagem</div>
@@ -75,13 +36,14 @@
           <div class="row">
             <img id="preview" alt="">
             <button type="button" class="btn secondary" id="pick">Escolher imagem…</button>
+            <span class="status fail" id="image-status"></span>
             <input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif" style="display:none">
           </div>
         </div>
       </div>
       <div class="uspi-item">
         <div class="uspi-item-label">Tempo limite</div>
-        <select class="uspi-item-value select" name="timeout" id="timeout">
+        <select class="uspi-item-value select" id="timeout">
           <option value="">20 segundos</option>
           <option value="5">5 segundos</option>
           <option value="10">10 segundos</option>
@@ -90,14 +52,6 @@
         </select>
       </div>
     </form>
-
-    <div class="uspi-item">
-      <div class="uspi-item-label"></div>
-      <div class="uspi-item-value">
-        <div class="row"><button type="button" class="btn" id="test">Testar</button><span id="status"></span></div>
-        <div id="output"></div>
-      </div>
-    </div>
 
     <div class="uspi-item hint">
       Cole um comando curl (pode ter várias linhas e aspas) ou só a URL. O comando roda direto no curl do Windows,
@@ -110,140 +64,16 @@
   <script src="../../libs/js/timers.js"></script>
   <script src="../../libs/js/utils.js"></script>
   <script src="../../libs/js/ulanziApi.js"></script>
+  <script src="../common.js"></script>
   <script>
-    const SIZE = 196;
-    let SETTINGS = {};
-    let form;
-    const $ = (id) => document.getElementById(id);
-
-    // ---- imagem personalizada ----------------------------------------------
-    const loadImg = (src) => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
-
-    // Reduz a imagem escolhida para caber em 196x196 (guardada para remontar quando o título mudar)
-    async function shrink(dataUrl) {
-      const img = await loadImg(dataUrl);
-      const s = Math.min(1, SIZE / Math.max(img.naturalWidth || SIZE, img.naturalHeight || SIZE));
-      const w = Math.max(1, Math.round((img.naturalWidth || SIZE) * s));
-      const h = Math.max(1, Math.round((img.naturalHeight || SIZE) * s));
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      return c.toDataURL('image/png');
-    }
-
-    // Monta o ícone final: fundo escuro, imagem centralizada e o título embaixo (se houver)
-    async function compose() {
-      if (!SETTINGS.imageSrc) return '';
-      const img = await loadImg(SETTINGS.imageSrc);
-      const title = ($('title').value || '').trim();
-      const c = document.createElement('canvas');
-      c.width = SIZE; c.height = SIZE;
-      const g = c.getContext('2d');
-      g.fillStyle = '#1a1a22';
-      g.fillRect(0, 0, SIZE, SIZE);
-      const box = title ? { x: 14, y: 10, w: SIZE - 28, h: 132 } : { x: 10, y: 10, w: SIZE - 20, h: SIZE - 20 };
-      const s = Math.min(box.w / img.naturalWidth, box.h / img.naturalHeight);
-      const w = img.naturalWidth * s, h = img.naturalHeight * s;
-      g.drawImage(img, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
-      if (title) {
-        let fs = 28;
-        g.font = `bold ${fs}px Arial`;
-        while (fs > 14 && g.measureText(title).width > SIZE - 16) { fs -= 1; g.font = `bold ${fs}px Arial`; }
-        g.fillStyle = '#ffffff';
-        g.textAlign = 'center';
-        g.textBaseline = 'alphabetic';
-        g.fillText(title, SIZE / 2, 176);
-      }
-      return c.toDataURL('image/png');
-    }
-
-    function syncIconRows() {
-      const isImg = $('icon').value === 'image';
-      $('color-row').classList.toggle('hidden-row', isImg);
-      $('image-row').classList.toggle('hidden-row', !isImg);
-      const prev = $('preview');
-      prev.style.display = isImg && SETTINGS.iconData ? 'block' : 'none';
-      if (SETTINGS.iconData) prev.src = SETTINGS.iconData;
-    }
-
-    // ---- configurações -----------------------------------------------------
-    function fill() {
-      if (!form) return;
-      $('title').value = SETTINGS.title || '';
-      $('command').value = SETTINGS.command || '';
-      $('icon').value = SETTINGS.icon || 'terminal';
-      $('color').value = SETTINGS.color || 'ciano';
-      $('timeout').value = SETTINGS.timeout || '';
-      syncIconRows();
-    }
-
-    async function save() {
-      SETTINGS = {
-        ...SETTINGS,
-        title: $('title').value,
-        command: $('command').value,
-        icon: $('icon').value,
-        color: $('color').value,
-        timeout: $('timeout').value,
-      };
-      if (SETTINGS.icon === 'image' && SETTINGS.imageSrc) {
-        try { SETTINGS.iconData = await compose(); } catch { /* mantém o anterior */ }
-      }
-      syncIconRows();
-      $UD.sendParamFromPlugin(SETTINGS);
-    }
-
-    function showResult(r) {
-      $('test').disabled = false;
-      const st = $('status');
-      st.className = r.ok ? 'ok' : 'fail';
-      st.textContent = `${r.ok ? '✓' : '✗'} ${r.label}  (${r.ms} ms)`;
-      const out = [r.stderr, r.body].filter(Boolean).join('\n\n').trim();
-      $('output').style.display = out ? 'block' : 'none';
-      $('output').textContent = out;
-    }
-
-    $UD.connect();
-    $UD.onConnected(() => {
-      form = document.querySelector('#property-inspector');
-      document.querySelector('.uspi-wrapper').classList.remove('hidden');
-      fill();
-      form.addEventListener('input', Utils.debounce(save));
-      form.addEventListener('change', save);
-
-      $('pick').addEventListener('click', () => $('file').click());
-      $('file').addEventListener('change', () => {
-        const f = $('file').files && $('file').files[0];
-        if (!f) return;
-        const rd = new FileReader();
-        rd.onload = async () => {
-          try {
-            SETTINGS.imageSrc = await shrink(rd.result);
-            await save();
-          } catch {
-            $('status').className = 'fail';
-            $('status').textContent = '✗ não consegui abrir essa imagem';
-          }
-          $('file').value = '';
-        };
-        rd.readAsDataURL(f);
-      });
-
-      $('test').addEventListener('click', () => {
-        $('test').disabled = true;
-        $('status').className = '';
-        $('status').textContent = 'executando…';
-        $('output').style.display = 'none';
-        $UD.sendToPlugin({ type: 'test', command: $('command').value, timeout: $('timeout').value });
-        setTimeout(() => { if ($('test').disabled) showResult({ ok: false, label: 'sem resposta do plugin', ms: 0 }); }, 75000);
-      });
-    });
-    const load = (j) => { if (j && j.param) { SETTINGS = j.param; fill(); } };
-    $UD.onAdd(load);
-    $UD.onParamFromApp(load);
-    $UD.onSendToPropertyInspector((j) => {
-      const p = j.payload || j.param || {};
-      if (p.type === 'testResult') showResult(p);
+    initCurlInspector({
+      fields: [
+        { key: 'title', id: 'title' },
+        { key: 'command', id: 'command' },
+        { key: 'icon', id: 'icon', def: 'terminal' },
+        { key: 'color', id: 'color', def: 'ciano' },
+        { key: 'timeout', id: 'timeout' },
+      ],
     });
   </script>
 </body>

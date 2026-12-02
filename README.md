@@ -1,15 +1,23 @@
 # Curl para Ulanzi Studio
 
-Plugin para o **Ulanzi Studio** (Ulanzi Deck D200 e compatíveis) que executa um comando **curl** quando você aperta o botão. Serve para qualquer webhook ou API HTTP: Voice Monkey (Alexa), Home Assistant, IFTTT, Node-RED, n8n, Discord...
+Plugin para o **Ulanzi Studio** (Ulanzi Deck D200 e compatíveis) que executa comandos **curl** quando você aperta o botão. Serve para qualquer webhook ou API HTTP: Voice Monkey (Alexa), Home Assistant, IFTTT, Node-RED, n8n, Discord...
 
 O botão mostra o resultado: enviando… · ✓ OK / código HTTP · ✗ motivo do erro (HTTP 401, SEM CONEXÃO, TIMEOUT...).
+
+## Botões
+
+- **Executar curl** — um comando por botão.
+- **Curl múltiplo** — até três comandos no mesmo botão: **1 clique**, **2 cliques** e **segurar**. Ótimo para liga/desliga num botão só. A resposta mostra também qual gesto foi reconhecido.
+  - *Segurar* dispara assim que passa o tempo configurado (0,3 s a 1,5 s), sem precisar soltar.
+  - Só existe espera pelo segundo clique se houver comando de 2 cliques; sem ele, o clique dispara na hora.
+  - Se a versão do Ulanzi Studio não enviar os eventos de tecla, o botão funciona como 1 clique.
 
 ## Configuração de cada botão
 
 | Campo | O que faz |
 |---|---|
 | **Título** | Texto no botão |
-| **Comando** | Um comando curl completo ou só a URL. Pode colar com várias linhas e aspas (formatos bash, cmd e PowerShell, inclusive o "Copy as cURL" do navegador) |
+| **Comando** (ou **1 clique / 2 cliques / segurar**) | Um comando curl completo ou só a URL. Pode colar com várias linhas e aspas (formatos bash, cmd e PowerShell, inclusive o "Copy as cURL" do navegador) |
 | **Ícone** | 16 ícones prontos (lâmpada, tomada, TV, casa, música, sino...) em 9 cores, ou uma imagem do seu computador |
 | **Tempo limite** | Quanto esperar a resposta (padrão 20 s) |
 | **Testar** | Executa o comando na hora e mostra o código HTTP e a resposta |
@@ -44,7 +52,7 @@ O plugin fica em `br.com.meyrx.ulanzi.curl.ulanziPlugin/`:
 - `plugin/app.js` — serviço principal (eventos do Ulanzi e desenho dos botões)
 - `plugin/curl.js` — lê o comando colado e executa o curl
 - `plugin/icons.js` — ícones e estados em SVG
-- `property-inspector/request/` — tela de configuração do botão
+- `property-inspector/request/` e `multi/` — telas de configuração (código comum em `common.js` / `common.css`)
 
 Teste sem o Ulanzi real (precisa de Node.js e `npm install` dentro de `br.com.meyrx.ulanzi.curl.ulanziPlugin/`):
 ```

@@ -123,8 +123,8 @@ export function idle(title, { sub = '', dim = false, icon = 'terminal', color = 
     (sub ? text(sub, 184, 17, dim ? C.greyDark : C.grey, 400) : ''));
 }
 
-export function busy(label = 'ENVIANDO') {
-  return svg(C.busyBg, glyph.dots(C.accent) + text(label, 160, 26, C.white));
+export function busy(label = 'ENVIANDO', sub = '') {
+  return svg(C.busyBg, glyph.dots(C.accent) + text(label, sub ? 156 : 160, 26, C.white) + (sub ? text(sub, 182, 17, C.grey, 400) : ''));
 }
 
 export function ok(label = 'OK', sub = '') {
