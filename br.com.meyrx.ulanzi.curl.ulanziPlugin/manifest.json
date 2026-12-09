@@ -1,5 +1,5 @@
 {
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Author": "João Victor Meira",
   "Name": "Curl",
   "Description": "Executa comandos curl pelo botão, com a resposta na tela: um comando por botão ou três (1 clique, 2 cliques e segurar). Serve para webhooks, Voice Monkey, Home Assistant, IFTTT e qualquer API HTTP.",
