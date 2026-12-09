@@ -1,5 +1,7 @@
 # Curl para Ulanzi Studio
 
+[![Available on Ulanzi Community Store](https://raw.githubusercontent.com/narlei/ulanzicommunitystore/main/docs/badges/ulanzi-community-store.svg)](https://ulanzicommunitystore.narlei.com)
+
 Plugin para o **Ulanzi Studio** (Ulanzi Deck D200 e compatíveis) que executa comandos **curl** quando você aperta o botão. Serve para qualquer webhook ou API HTTP: Voice Monkey (Alexa), Home Assistant, IFTTT, Node-RED, n8n, Discord...
 
 O botão mostra o resultado: enviando… · ✓ OK / código HTTP · ✗ motivo do erro (HTTP 401, SEM CONEXÃO, TIMEOUT...).
